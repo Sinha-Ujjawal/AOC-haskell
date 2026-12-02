@@ -1,6 +1,10 @@
 #include <stdio.h>
 
 #include <nob.h>
+#include <nob_ht.h>
+#include <nob_hash.h>
+
+#include <utils.h>
 
 bool solve(const char *input, size_t inputLen);
 #include <solve.h>

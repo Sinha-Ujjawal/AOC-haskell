@@ -4,7 +4,7 @@
 #include "thirdparty/nob.h"
 
 #define BUILD_DIR "build"
-#define NUM_DAYS  1
+#define NUM_DAYS  2
 
 bool compile_day(Cmd *cmd, Procs *procs, size_t day) {
   bool result = false;
@@ -12,7 +12,7 @@ bool compile_day(Cmd *cmd, Procs *procs, size_t day) {
   const char *solverCode = temp_sprintf("src/solve_day%zu.c", day);
   if (!file_exists(solverCode)) {
     nob_log(INFO, "Skipping: File: `%s` does not exists!", solverCode);
-    return_defer(false);
+    return_defer(true);
   }
   const char *buildDir = temp_sprintf("%s/day%zu", BUILD_DIR, day);
   if (!mkdir_if_not_exists(buildDir)) {
@@ -106,7 +106,9 @@ int main(int argc, char **argv) {
   // Compile all days
   {
     for (size_t day = 1; day <= NUM_DAYS; day++) {
-      compile_day(&cmd, &procs, day);
+      if (!compile_day(&cmd, &procs, day)) {
+        return_defer(1);
+      }
     }
     if (!procs_flush(&procs)) {
       return_defer(1);
@@ -124,8 +126,16 @@ int main(int argc, char **argv) {
         totalFailed++;                                                                       \
       }                                                                                      \
     } while(0)
+
     TEST(1, "./test_files/day1/sample_input1", "./test_files/day1/sample_output1");
-    TEST(1, "./test_files/day1/input", "./test_files/day1/output");
+    TEST(1, "./test_files/day1/input"        , "./test_files/day1/output");
+
+    TEST(2, "./test_files/day2/sample_input1", "./test_files/day2/sample_output1");
+    TEST(2, "./test_files/day2/sample_input2", "./test_files/day2/sample_output2");
+    TEST(2, "./test_files/day2/sample_input3", "./test_files/day2/sample_output3");
+    TEST(2, "./test_files/day2/sample_input4", "./test_files/day2/sample_output4");
+    TEST(2, "./test_files/day2/sample_input5", "./test_files/day2/sample_output5");
+    TEST(2, "./test_files/day2/input"        , "./test_files/day2/output");
 
     assert(totalTestCases >= totalFailed);
     size_t totalSucceeded = totalTestCases - totalFailed;

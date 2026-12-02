@@ -6,10 +6,13 @@
 #include <nob.h>
 
 bool sv_as_int(String_View sv, int *out);
+bool sv_contains(String_View sv, char x);
 
 #endif  // UTILS_H_
 
 #ifdef UTILS_IMPLEMENTATION
+#ifndef UTILS_IMPLEMENTATION_GAURD_
+#define UTILS_IMPLEMENTATION_GAURD_
 
 bool sv_as_int(String_View sv, int *out) {
   int sign = 1;
@@ -31,4 +34,14 @@ bool sv_as_int(String_View sv, int *out) {
   return true;
 }
 
+bool sv_contains(String_View sv, char x) {
+  while (sv.count > 0) {
+    if (x == *sv.data) return true;
+    sv.data++;
+    sv.count--;
+  }
+  return false;
+}
+
+#endif // UTILS_IMPLEMENTATION_GAURD_
 #endif // UTILS_IMPLEMENTATION
