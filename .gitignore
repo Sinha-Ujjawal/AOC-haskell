@@ -170,3 +170,8 @@ rsconnect/
 
 # ignoring vim swap files
 **/*.swp
+
+tags
+vgcore*
+nob
+nob.old
