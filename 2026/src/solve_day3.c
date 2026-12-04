@@ -13,7 +13,7 @@ bool isHashOrDot(void *ctx, void *item, size_t itemPosn, size_t sizeOfElement) {
   return isHashOrDot;
 }
 
-bool solve(const char *input, size_t inputLen) {
+bool solve(char *input, size_t inputLen) {
   if (inputLen == 0) {
     nob_log(INFO, "No input!");
     return true;

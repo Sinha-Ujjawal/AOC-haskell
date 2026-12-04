@@ -5,7 +5,7 @@
 
 #include <utils.h>
 
-bool solve(const char *input, size_t inputLen) {
+bool solve(char *input, size_t inputLen) {
   if (inputLen == 0) return true;
 
   typedef struct {

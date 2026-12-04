@@ -6,7 +6,7 @@
 
 #include <utils.h>
 
-bool solve(const char *input, size_t inputLen);
+bool solve(char *input, size_t inputLen);
 #include <solve.h>
 
 int main(int argc, char **argv) {

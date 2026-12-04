@@ -51,7 +51,7 @@ bool isNotNewLine(void *ctx, void *item, size_t itemPosn, size_t sizeOfElement) 
   return x != '\n';
 }
 
-bool solve(const char *input, size_t inputLen) {
+bool solve(char *input, size_t inputLen) {
   size_t part1Ans = minTotalInstructions(input, inputLen);
   size_t newInputLen = inplace_partition((void *) input, inputLen*sizeof(*input), sizeof(*input), &isNotNewLine, NULL);
   size_t part2Ans = minTotalInstructions(input, newInputLen);

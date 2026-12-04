@@ -48,7 +48,7 @@ void solve_part2(String_View line) {
   fprintf(stdout, "Part 2: %zu\n", currTracker.totalDistance);
 }
 
-bool solve(const char *input, size_t inputLen) {
+bool solve(char *input, size_t inputLen) {
   String_View sv = sv_from_parts(input, inputLen);
   String_View line = sv_trim(sv_chop_by_delim(&sv, '\n'));
   solve_part1(line);
