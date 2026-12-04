@@ -4,7 +4,7 @@
 #include "thirdparty/nob.h"
 
 #define BUILD_DIR "build"
-#define NUM_DAYS  2
+#define NUM_DAYS  3
 
 bool compile_day(Cmd *cmd, Procs *procs, size_t day) {
   bool result = false;
@@ -136,6 +136,18 @@ int main(int argc, char **argv) {
     TEST(2, "./test_files/day2/sample_input4", "./test_files/day2/sample_output4");
     TEST(2, "./test_files/day2/sample_input5", "./test_files/day2/sample_output5");
     TEST(2, "./test_files/day2/input"        , "./test_files/day2/output");
+
+    TEST(3, "./test_files/day3/sample_input1" , "./test_files/day3/sample_output1");
+    TEST(3, "./test_files/day3/sample_input2" , "./test_files/day3/sample_output2");
+    TEST(3, "./test_files/day3/sample_input3" , "./test_files/day3/sample_output3");
+    TEST(3, "./test_files/day3/sample_input4" , "./test_files/day3/sample_output4");
+    TEST(3, "./test_files/day3/sample_input5" , "./test_files/day3/sample_output5");
+    TEST(3, "./test_files/day3/sample_input6" , "./test_files/day3/sample_output6");
+    TEST(3, "./test_files/day3/sample_input7" , "./test_files/day3/sample_output7");
+    TEST(3, "./test_files/day3/sample_input8" , "./test_files/day3/sample_output8");
+    TEST(3, "./test_files/day3/sample_input9" , "./test_files/day3/sample_output9");
+    TEST(3, "./test_files/day3/sample_input10", "./test_files/day3/sample_output10");
+    TEST(3, "./test_files/day3/input"         , "./test_files/day3/output");
 
     assert(totalTestCases >= totalFailed);
     size_t totalSucceeded = totalTestCases - totalFailed;
