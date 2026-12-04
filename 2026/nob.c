@@ -4,7 +4,8 @@
 #include "thirdparty/nob.h"
 
 #define BUILD_DIR "build"
-#define NUM_DAYS  3
+#define NUM_DAYS  4
+#define RUN_TESTS true
 
 bool compile_day(Cmd *cmd, Procs *procs, size_t day) {
   bool result = false;
@@ -116,7 +117,7 @@ int main(int argc, char **argv) {
   }
 
   // Test Cases
-  {
+  if (RUN_TESTS) {
     size_t totalTestCases = 0;
     size_t totalFailed = 0;
 #define TEST(day, inputFile, expectedOutputFile)                                             \
@@ -148,6 +149,10 @@ int main(int argc, char **argv) {
     TEST(3, "./test_files/day3/sample_input9" , "./test_files/day3/sample_output9");
     TEST(3, "./test_files/day3/sample_input10", "./test_files/day3/sample_output10");
     TEST(3, "./test_files/day3/input"         , "./test_files/day3/output");
+
+    TEST(4, "./test_files/day4/sample_input1", "./test_files/day4/sample_output1");
+    TEST(4, "./test_files/day4/sample_input2", "./test_files/day4/sample_output2");
+    TEST(4, "./test_files/day4/input"        , "./test_files/day4/output");
 
     assert(totalTestCases >= totalFailed);
     size_t totalSucceeded = totalTestCases - totalFailed;
