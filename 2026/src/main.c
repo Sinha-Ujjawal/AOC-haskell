@@ -3,6 +3,9 @@
 #include <nob.h>
 #include <nob_ht.h>
 #include <nob_hash.h>
+#include <nob_deque.h>
+#include <nob_ext.h>
+#include <nob_graph.h>
 
 #include <utils.h>
 
@@ -48,6 +51,9 @@ defer:
 
 #define NOB_HASH_IMPLEMENTATION
 #include <nob_hash.h>
+
+#define NOB_GRAPH_IMPLEMENTATION
+#include <nob_graph.h>
 
 #define UTILS_IMPLEMENTATION
 #include <utils.h>

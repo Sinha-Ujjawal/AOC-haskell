@@ -4,7 +4,7 @@
 #include "thirdparty/nob.h"
 
 #define BUILD_DIR "build"
-#define NUM_DAYS  4
+#define NUM_DAYS  5
 #define RUN_TESTS true
 
 bool compile_day(Cmd *cmd, Procs *procs, size_t day) {
@@ -32,6 +32,8 @@ bool compile_day(Cmd *cmd, Procs *procs, size_t day) {
   }
   cmd_append(cmd, "cc");
   cmd_append(cmd, "-Wall", "-Wextra", "-Werror");
+  cmd_append(cmd, "-Wno-comment");
+  cmd_append(cmd, "-O2");
   cmd_append(cmd, "-o", outFile);
   cmd_append(cmd, "-I", "thirdparty/");
   cmd_append(cmd, "-I", "src/");
@@ -75,13 +77,13 @@ bool run_test(String_Builder *sb, Cmd *cmd, size_t testNo, size_t day, const cha
 
   String_View testRunOutputSV = sv_from_parts(sb->items + testRunOutputStart, testRunOutputEnd - testRunOutputStart);
   String_View expectedOutputSV = sv_from_parts(sb->items + expectedOutputStart, expectedOutputEnd - expectedOutputStart);
-  nob_log(INFO, "Test Run Output:");
-  fprintf(stdout, SV_Fmt, SV_Arg(testRunOutputSV));
-  nob_log(INFO, "Expected Output:");
-  fprintf(stdout, SV_Fmt, SV_Arg(expectedOutputSV));
 
   if (!sv_eq(testRunOutputSV, expectedOutputSV)) {
     nob_log(ERROR, "Test %zu failed!", testNo);
+    nob_log(INFO, "Test Run Output:");
+    fprintf(stdout, SV_Fmt, SV_Arg(testRunOutputSV));
+    nob_log(INFO, "Expected Output:");
+    fprintf(stdout, SV_Fmt, SV_Arg(expectedOutputSV));
     result = false;
   } else {
     nob_log(INFO, "Test %zu succeeded!", testNo);
@@ -153,6 +155,9 @@ int main(int argc, char **argv) {
     TEST(4, "./test_files/day4/sample_input1", "./test_files/day4/sample_output1");
     TEST(4, "./test_files/day4/sample_input2", "./test_files/day4/sample_output2");
     TEST(4, "./test_files/day4/input"        , "./test_files/day4/output");
+
+    TEST(5, "./test_files/day5/sample_input1", "./test_files/day5/sample_output1");
+    TEST(5, "./test_files/day5/input"        , "./test_files/day5/output");
 
     assert(totalTestCases >= totalFailed);
     size_t totalSucceeded = totalTestCases - totalFailed;

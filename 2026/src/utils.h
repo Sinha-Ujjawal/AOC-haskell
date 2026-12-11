@@ -5,8 +5,19 @@
 
 #include <nob.h>
 
+typedef struct {
+  size_t n;
+  size_t k;
+  bool isRepeated;
+  // DA representing a stack of indices in [0..n) of length k
+  size_t *items;
+  size_t count;
+  size_t capacity;
+} Combinator;
+
 bool sv_as_int(String_View sv, int *out);
 bool sv_contains(String_View sv, char x);
+String_View sv_chop_by_sv(String_View *sv, String_View delim);
 
 void memswap(void *x, void *y, size_t size);
 
@@ -14,6 +25,9 @@ size_t inplace_partition(
     void *arr, size_t arrLen, size_t sizeOfElement,
     bool (*filter)(void *ctx, void *item, size_t itemPosn, size_t sizeOfElement),
     void *ctx);
+
+void reset_combinator(Combinator *combinator, size_t n, size_t k, bool isRepeated);
+bool next_combination(Combinator *combinator);
 
 #endif  // UTILS_H_
 
@@ -48,6 +62,17 @@ bool sv_contains(String_View sv, char x) {
     sv.count--;
   }
   return false;
+}
+
+String_View sv_chop_by_sv(String_View *sv, String_View delim) {
+  String_View ret = {.data = sv->data, .count = 0};
+  while (sv->count > 0 && !sv_starts_with(*sv, delim)) {
+    ret.count++;
+    sv->data++;
+    sv->count--;
+  }
+  sv_chop_prefix(sv, delim);
+  return ret;
 }
 
 void memswap(void *x, void *y, size_t size) {
@@ -86,6 +111,38 @@ size_t inplace_partition(
     cursor += sizeOfElement;
   }
   return firstZero / sizeOfElement;
+}
+
+void reset_combinator(Combinator *combinator, size_t n, size_t k, bool isRepeated) {
+  combinator->n = n;
+  combinator->k = k;
+  combinator->isRepeated = isRepeated;
+  combinator->count = 0;
+  for (size_t i = 0; i < k; i++) {
+    da_append(combinator, isRepeated ? 0 : i);
+  }
+}
+
+bool next_combination(Combinator *combinator) {
+  if (combinator->k == 0) {
+    return false;
+  }
+  size_t m = combinator->n - 1;
+  while (combinator->count > 0 && da_last(combinator) >= m) {
+    UNUSED(da_pop(combinator));
+    if (!combinator->isRepeated) {
+      m--;
+    }
+  }
+  if (combinator->count == 0) {
+    return false;
+  }
+  da_last(combinator)++;
+  while (combinator->count < combinator->k) {
+    size_t last = da_last(combinator);
+    da_append(combinator, combinator->isRepeated ? 0 : (last+1));
+  }
+  return true;
 }
 
 #endif // UTILS_IMPLEMENTATION_GAURD_
